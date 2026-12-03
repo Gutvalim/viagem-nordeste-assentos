@@ -1575,13 +1575,6 @@ button:disabled {
   max-width: 105px;
 }
 
-.partner-footer-caption {
-  margin: 0;
-  font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.48);
-  letter-spacing: 0.02em;
-}
-
 /* ================= TOAST ================= */
 .toast {
   position: fixed;

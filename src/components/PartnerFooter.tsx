@@ -24,9 +24,6 @@ export function PartnerFooter() {
             className="partner-logo partner-logo-sq"
           />
         </div>
-        <p className="partner-footer-caption">
-          Viagem Missionária ao Sertão • Ônibus LD Lourdes Tur (44 lugares)
-        </p>
       </div>
     </footer>
   );
