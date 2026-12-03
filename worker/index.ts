@@ -188,7 +188,7 @@ function parseBulkLine(rawLine: string): { name: string; phone: string; role: "p
   return { name: namePart, phone, role };
 }
 
-async function handleApi(request: Request, env: Env): Promise<Response> {
+export async function handleApi(request: Request, env: { DB: D1Database }): Promise<Response> {
   const url = new URL(request.url);
   const path = url.pathname;
   const method = request.method;
@@ -801,25 +801,3 @@ async function handleApi(request: Request, env: Env): Promise<Response> {
   return jsonResponse({ error: "Rota não encontrada." }, 404);
 }
 
-export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
-    const url = new URL(request.url);
-    if (url.pathname.startsWith("/api/")) {
-      try {
-        return await handleApi(request, env);
-      } catch (err) {
-        console.error(
-          JSON.stringify({
-            event: "api_error",
-            path: url.pathname,
-            method: request.method,
-            error: err instanceof Error ? err.message : String(err),
-          })
-        );
-        return jsonResponse({ error: "Erro interno no servidor. Tente novamente." }, 500);
-      }
-    }
-
-    return env.ASSETS.fetch(request);
-  },
-} satisfies ExportedHandler<Env>;
